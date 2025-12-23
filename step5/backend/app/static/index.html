@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Lab</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">Δ</div>
+          <div class="brand-text">
+            <div class="brand-title">Pricing Lab</div>
+            <div class="brand-subtitle">Inputs → run → outputs</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="/" data-link>Home</a>
+          <a class="nav-link" href="/pricer" data-link>Pricer</a>
+          <a class="nav-link" href="/portfolio" data-link>Portfolio</a>
+          <a class="nav-link" href="/scenario" data-link>Scenario</a>
+          <a class="nav-link" href="/batch" data-link>Batch</a>
+          <a class="nav-link" href="/runs" data-link>Runs</a>
+        </nav>
+
+        <div class="status" id="apiStatus" title="API status">Checking…</div>
+      </header>
+
+      <main class="container" id="view" aria-live="polite"></main>
+
+      <footer class="footer">
+        <span class="muted">Local build • Version <span id="uiVersion">0.5</span></span>
+      </footer>
+    </div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

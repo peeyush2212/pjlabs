@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Console</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 7.5C6 5.01472 8.01472 3 10.5 3H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 16.5C6 18.9853 8.01472 21 10.5 21H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M8 12H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M18 3V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Pricing Console</h1>
+            <p class="subtitle">Input → Run → Output</p>
+          </div>
+        </div>
+
+        <div class="pill" id="apiStatus" role="status" aria-live="polite">
+          Checking API…
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="card__header">
+            <h2>Vanilla option</h2>
+            <p class="card__hint">Enter inputs, then run.</p>
+          </div>
+
+          <form id="pricingForm" class="form">
+            <div class="row">
+              <label class="label">
+                <span>Type</span>
+                <select id="optionType" class="control">
+                  <option value="call" selected>Call</option>
+                  <option value="put">Put</option>
+                </select>
+              </label>
+
+              <label class="label">
+                <span>Quantity</span>
+                <input id="quantity" class="control" type="number" step="1" min="0" value="1" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="label">
+                <span>Spot</span>
+                <input id="spot" class="control" type="number" step="0.01" min="0" value="100" />
+              </label>
+
+              <label class="label">
+                <span>Strike</span>
+                <input id="strike" class="control" type="number" step="0.01" min="0" value="100" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="label">
+                <span>Rate (r)</span>
+                <input id="rate" class="control" type="number" step="0.0001" value="0.05" />
+              </label>
+
+              <label class="label">
+                <span>Dividend yield (q)</span>
+                <input id="dividend" class="control" type="number" step="0.0001" value="0" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="label">
+                <span>Volatility (σ)</span>
+                <input id="vol" class="control" type="number" step="0.0001" min="0" value="0.20" />
+              </label>
+
+              <label class="label">
+                <span>Time to expiry (years)</span>
+                <input id="tte" class="control" type="number" step="0.0001" min="0" value="1" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button id="runBtn" class="btn btn--primary" type="submit">
+                <span class="btn__label">Run pricing</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+
+              <button id="exampleBtn" class="btn" type="button">Use example</button>
+            </div>
+
+            <div id="errorBox" class="error" hidden></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <h2>Output</h2>
+            <p class="card__hint">Results appear here after you run.</p>
+          </div>
+
+          <div id="emptyState" class="empty">
+            <div class="empty__icon" aria-hidden="true">⟡</div>
+            <div>
+              <div class="empty__title">No run yet</div>
+              <div class="empty__text">Run pricing to generate a Run ID and results.</div>
+            </div>
+          </div>
+
+          <div id="results" class="results" hidden>
+            <div class="kpis">
+              <div class="kpi">
+                <div class="kpi__label">Run ID</div>
+                <div class="kpi__value mono" id="runId">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi__label">Premium / unit</div>
+                <div class="kpi__value" id="pricePerUnit">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi__label">Premium total</div>
+                <div class="kpi__value" id="priceTotal">—</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Greeks</h3>
+              <div class="table">
+                <div class="trow"><div class="tcell label">Delta</div><div class="tcell mono" id="gDelta">—</div></div>
+                <div class="trow"><div class="tcell label">Gamma</div><div class="tcell mono" id="gGamma">—</div></div>
+                <div class="trow"><div class="tcell label">Vega</div><div class="tcell mono" id="gVega">—</div></div>
+                <div class="trow"><div class="tcell label">Theta (per year)</div><div class="tcell mono" id="gTheta">—</div></div>
+                <div class="trow"><div class="tcell label">Rho</div><div class="tcell mono" id="gRho">—</div></div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="copyBtn" class="btn" type="button">Copy JSON</button>
+            </div>
+
+            <details class="raw" id="rawBlock">
+              <summary>Raw output</summary>
+              <pre class="mono" id="rawJson">{}</pre>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="muted">Local UI served by the API</span>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

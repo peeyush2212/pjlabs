@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peeyush Jha Labs</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">PJ</div>
+          <div class="brand-text">
+            <div class="brand-title">Peeyush Jha Labs</div>
+            <div class="brand-subtitle">Quantitative Pricing, Risk &amp; Portfolio Analytics</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="/" data-link>Home</a>
+          <a class="nav-link" href="/pricer" data-link>Pricer</a>
+          <a class="nav-link" href="/portfolio" data-link>Portfolio</a>
+          <a class="nav-link" href="/scenario" data-link>Scenario</a>
+          <a class="nav-link" href="/batch" data-link>Batch</a>
+          <a class="nav-link" href="/runs" data-link>Runs</a>
+        </nav>
+
+        <div class="status" id="apiStatus" title="API status">Checking…</div>
+      </header>
+
+      <main class="container" id="view" aria-live="polite"></main>
+
+      <footer class="footer">
+        <div class="footer__main">Built and maintained by Peeyush Kumar Jha</div>
+        <div class="footer__sub muted">Version <span id="uiVersion">0.6</span></div>
+      </footer>
+    </div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

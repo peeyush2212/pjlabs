@@ -1,0 +1,71 @@
+import { UI_VERSION, checkHealth, mountHtml, setActiveNav } from "./pages/shared.js";
+import { renderHome } from "./pages/home.js";
+import { renderVanilla } from "./pages/vanilla.js";
+import { renderCallSpread } from "./pages/call_spread.js";
+
+const routes = {
+  "/": renderHome,
+  "/vanilla": renderVanilla,
+  "/call-spread": renderCallSpread,
+};
+
+function renderNotFound(viewEl, pathname) {
+  mountHtml(
+    viewEl,
+    `
+      <section class="grid">
+        <div class="card">
+          <div class="card__header">
+            <h2>Page not found</h2>
+            <p class="card__hint">${pathname}</p>
+          </div>
+          <div class="muted" style="font-size: 12.5px;">
+            Use the navigation at the top to continue.
+          </div>
+        </div>
+      </section>
+    `
+  );
+}
+
+function router() {
+  const pathname = window.location.pathname || "/";
+  const viewEl = document.getElementById("view");
+
+  setActiveNav(pathname);
+
+  const view = routes[pathname];
+  if (view) {
+    view(viewEl);
+  } else {
+    renderNotFound(viewEl, pathname);
+  }
+}
+
+function navigateTo(url) {
+  history.pushState(null, null, url);
+  router();
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-link]");
+  if (!a) return;
+
+  const href = a.getAttribute("href");
+  if (!href) return;
+
+  // Only intercept same-origin app links
+  if (href.startsWith("http")) return;
+
+  e.preventDefault();
+  navigateTo(href);
+});
+
+window.addEventListener("popstate", router);
+
+// Footer version
+const vEl = document.getElementById("uiVersion");
+if (vEl) vEl.textContent = UI_VERSION;
+
+checkHealth();
+router();
